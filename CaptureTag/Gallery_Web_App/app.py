@@ -7,9 +7,12 @@ import base64
 
 app = Flask(__name__, static_folder='static')
 
-image_directory = r'C:\Users\rgujjula1153\PycharmProjects\Gallery_Web_App\test_images'
-model_path = r"C:\Users\rgujjula1153\PycharmProjects\Gallery_Web_App\best_model.h5"  # Adjust the path as needed
-tokenizer_path = r"C:\Users\rgujjula1153\PycharmProjects\Gallery_Web_App\tokenizer.pkl"  # Adjust the path as needed
+# Paths are resolved relative to this file so the app runs on any machine.
+# Override with env vars if your model/tokenizer/images live elsewhere.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+image_directory = os.environ.get("IMAGE_DIR", os.path.join(BASE_DIR, "test_images"))
+model_path = os.environ.get("MODEL_PATH", os.path.join(BASE_DIR, "best_model.h5"))
+tokenizer_path = os.environ.get("TOKENIZER_PATH", os.path.join(BASE_DIR, "tokenizer.pkl"))
 img_desc_gen = ImageDescriptionGenerator(model_path, tokenizer_path)
 
 

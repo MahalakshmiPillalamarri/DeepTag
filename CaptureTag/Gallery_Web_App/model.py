@@ -1,3 +1,4 @@
+import os
 import pickle
 import numpy as np
 import matplotlib.pyplot as plt
@@ -61,12 +62,13 @@ class ImageDescriptionGenerator:
 
 
 def main():
-    model_path = r"C:\Users\kiran\OneDrive\Desktop\gallery - web page\best_model.h5"
-    tokenizer_path = r"C:\Users\kiran\OneDrive\Desktop\gallery - web page\tokenizer.pkl"
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    model_path = os.path.join(base_dir, "best_model.h5")
+    tokenizer_path = os.path.join(base_dir, "tokenizer.pkl")
 
     img_desc_gen = ImageDescriptionGenerator(model_path, tokenizer_path)
 
-    img_path = r"C:\Users\kiran\OneDrive\Desktop\test images\1.jpg"
+    img_path = os.path.join(base_dir, "test_images", "1.jpg")
     description = img_desc_gen.get_description(img_path)
     print(description)
 

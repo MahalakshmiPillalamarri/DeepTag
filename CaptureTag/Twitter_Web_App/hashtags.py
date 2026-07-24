@@ -4,6 +4,11 @@ from nltk.corpus import stopwords
 import requests
 import re
 import itertools
+import os
+
+# RapidAPI key is read from the environment so it never lives in source control.
+# Set it before running:  export RAPIDAPI_KEY="your_key_here"
+RAPIDAPI_KEY = os.environ.get("RAPIDAPI_KEY", "")
 
 # # Ensure these NLTK resources are downloaded
 #nltk.download('punkt')
@@ -24,7 +29,7 @@ def fetch_general_sport_match_details(game):
     url = "https://livescore6.p.rapidapi.com/matches/v2/list-live"
     querystring = {"Category": game, "Timezone": "-7"}
     headers = {
-        "X-RapidAPI-Key": "4ea381b0c5msh7bb9401b76de8efp16bc49jsn7976f053a79b",
+        "X-RapidAPI-Key": RAPIDAPI_KEY,
         "X-RapidAPI-Host": "livescore6.p.rapidapi.com"
     }
 
@@ -58,7 +63,7 @@ def fetch_cricket_match_details():
     # Fetch cricket match details
     url = "https://cricbuzz-cricket.p.rapidapi.com/matches/v1/recent"
     headers = {
-        "X-RapidAPI-Key": "4ea381b0c5msh7bb9401b76de8efp16bc49jsn7976f053a79b",
+        "X-RapidAPI-Key": RAPIDAPI_KEY,
         "X-RapidAPI-Host": "cricbuzz-cricket.p.rapidapi.com"
     }
 

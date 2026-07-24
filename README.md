@@ -103,13 +103,19 @@ nltk.download('stopwords')
 ### 5. Add the model file
 Download **`best_model.h5`** (link above) and drop it into the app folder.
 
-### 6. Configure paths
-The apps currently use **hard-coded Windows paths** for the model, tokenizer, and image directory. Update these near the top of `app.py` (and `model.py`) to match your machine:
+### 6. (Optional) Configure paths & API key
+By default the apps look for `best_model.h5` and `tokenizer.pkl` **next to `app.py`**, and the Gallery app reads images from its `test_images/` folder — so if you follow the steps above, no configuration is needed. To point elsewhere, set environment variables instead of editing code:
 
-```python
-model_path      = "best_model.h5"
-tokenizer_path  = "tokenizer.pkl"
-image_directory = "test_images"   # Gallery app only
+```bash
+export MODEL_PATH="/path/to/best_model.h5"
+export TOKENIZER_PATH="/path/to/tokenizer.pkl"
+export IMAGE_DIR="/path/to/your/images"     # Gallery app only
+```
+
+The Twitter app's live sports-hashtag feature needs a [RapidAPI](https://rapidapi.com/) key:
+
+```bash
+export RAPIDAPI_KEY="your_rapidapi_key"
 ```
 
 ### 7. Run
@@ -147,7 +153,7 @@ Then open **http://127.0.0.1:5000** in your browser.
 ---
 
 ## 🔒 Security note
-`hashtags.py` ships with a **hard-coded RapidAPI key** inherited from the original project. Before deploying, **replace it with your own key and load it from an environment variable** (e.g. `os.environ["RAPIDAPI_KEY"]`) rather than committing it to source control. Treat the existing key as compromised and rotate it.
+The live sports-hashtag feature reads its RapidAPI key from the **`RAPIDAPI_KEY` environment variable** — no secrets are committed to source control. The original project shipped a hard-coded key; it has been removed here. If you reuse that old key, treat it as compromised and rotate it.
 
 ---
 

@@ -5,9 +5,12 @@ from hashtags import process_sentence_and_get_hashtags
 
 app = Flask(__name__)
 
-# Initialize the custom model
-model_path = r"C:\Users\rgujjula1153\PycharmProjects\Twitter_Web_App\best_model.h5"  # Adjust the path as needed
-tokenizer_path = r"C:\Users\rgujjula1153\PycharmProjects\Twitter_Web_App\tokenizer.pkl"  # Adjust the path as needed
+# Initialize the custom model.
+# Paths are resolved relative to this file so the app runs on any machine.
+# Override with env vars if your model/tokenizer live elsewhere.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.environ.get("MODEL_PATH", os.path.join(BASE_DIR, "best_model.h5"))
+tokenizer_path = os.environ.get("TOKENIZER_PATH", os.path.join(BASE_DIR, "tokenizer.pkl"))
 img_desc_gen = ImageDescriptionGenerator(model_path, tokenizer_path)
 
 @app.route('/')
